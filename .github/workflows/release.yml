@@ -1,0 +1,49 @@
+# Compila SADE-Pak-Updater.exe en Windows y lo publica en la release.
+# Builds SADE-Pak-Updater.exe on Windows and attaches it to the release.
+#
+# Uso / Usage:  git tag v1.1.1 && git push origin v1.1.1
+name: Build and release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install build tools
+        run: python -m pip install --upgrade pyinstaller tkinterdnd2
+
+      - name: Build exe
+        run: python -m PyInstaller --noconfirm --onefile --windowed --collect-all tkinterdnd2 --name SADE-Pak-Updater SADE-Pak-Updater.pyw
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $version = python -c "import sade_pak_updater; print(sade_pak_updater.__version__)"
+          New-Item -ItemType Directory -Force package | Out-Null
+          Copy-Item dist/SADE-Pak-Updater.exe, README.md, LEEME.md, LICENSE, CHANGELOG.md package/
+          Compress-Archive -Path package/* -DestinationPath "SADE-Pak-Updater-$version-win64.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SADE-Pak-Updater-win64
+          path: SADE-Pak-Updater-*-win64.zip
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: SADE-Pak-Updater-*-win64.zip
+          generate_release_notes: true
