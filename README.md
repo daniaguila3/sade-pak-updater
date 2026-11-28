@@ -43,9 +43,13 @@ The tool removes the adjacency buffer, fixes the package sizes and offsets, redi
 |---|---|
 | ![Crash when loading an old vehicle mod](docs/screenshots/before-crash.png) | ![Old mod with checkerboard windows](docs/screenshots/before-windows.jpg) |
 
-**After converting:** the same mod loads and the windows look right.
+**After converting:** the same mods load and the windows look right.
 
 ![Converted mod working in the game](docs/screenshots/after-phoenix.jpg)
+
+| Before | After |
+|---|---|
+| ![Lamborghini mod (Bullet) with checkerboard windows](docs/screenshots/before-bullet.jpg) | ![Lamborghini mod (Bullet) after converting](docs/screenshots/after-bullet.jpg) |
 
 **The app:**
 

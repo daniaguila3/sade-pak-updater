@@ -43,9 +43,13 @@ La aplicación quita el buffer de adyacencia, ajusta los tamaños internos del p
 |---|---|
 | ![Cierre al cargar un mod de vehículo antiguo](docs/screenshots/before-crash.png) | ![Mod antiguo con las ventanas en cuadros grises](docs/screenshots/before-windows.jpg) |
 
-**Después de convertirlo:** el mismo mod carga y las ventanas se ven bien.
+**Después de convertirlos:** los mismos mods cargan y las ventanas se ven bien.
 
 ![Mod convertido funcionando en el juego](docs/screenshots/after-phoenix.jpg)
+
+| Antes | Después |
+|---|---|
+| ![Mod del Lamborghini (Bullet) con las ventanas en cuadros grises](docs/screenshots/before-bullet.jpg) | ![Mod del Lamborghini (Bullet) después de convertirlo](docs/screenshots/after-bullet.jpg) |
 
 **La aplicación:**
 
